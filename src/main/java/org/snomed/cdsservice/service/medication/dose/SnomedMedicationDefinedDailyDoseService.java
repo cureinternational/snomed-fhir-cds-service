@@ -139,7 +139,13 @@ public class SnomedMedicationDefinedDailyDoseService {
         Map<String, AggregatedMedicationsBySubstance> aggregatedMedicationsBySubstanceMap = new HashMap<>();
         for (MedicationRequest medicationRequest : medicationRequests) {
             Dosage dosage = getDosagefromMedicationRequest(medicationRequest);
-            Quantity doseQuantity = getDoseQuantityFromDosage(dosage);
+            Quantity doseQuantity;
+            try {
+                doseQuantity = getDoseQuantityFromDosage(dosage);
+            } catch (IllegalArgumentException e) {
+                logger.debug("Medication request has no structured dose and rate, skipping dose check. Reason: {}", e.getMessage());
+                continue;
+            }
             Frequency doseFrequency = getFrequencyFromDosage(dosage);
             PrescribedDailyDose prescribedDailyDose = getMedicationQuantityPerDay(doseQuantity, doseFrequency);
 
