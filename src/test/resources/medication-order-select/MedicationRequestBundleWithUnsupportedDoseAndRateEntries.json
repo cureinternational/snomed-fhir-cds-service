@@ -1,0 +1,215 @@
+{
+  "resourceType": "Bundle",
+  "id": "a7a5a4e2-2f1b-4f7e-9b9b-6c6e2e9f2b1a",
+  "entry": [
+    {
+      "fullUrl": "https://r4.smarthealthit.org/MedicationRequest/5180e54d-0187-494a-9ca9-9dbfcab90ab6",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "5180e54d-0187-494a-9ca9-9dbfcab90ab6",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "1145419005",
+              "display": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+            },
+            {
+              "system": "http://bahmni.org/cds",
+              "code": "36939d4e-d325-4819-9c81-91e1a0434f9a",
+              "display": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+            }
+          ],
+          "text": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+        },
+        "subject": {
+          "reference": "Patient/618b2992-eec7-45c9-8544-12c9f586b78c"
+        },
+        "encounter": {
+          "reference": "Encounter/8f1950d4-13cc-4ea5-a9d0-855a4f4b9180"
+        },
+        "authoredOn": "2021-01-15T04:59:42+00:00",
+        "requester": {
+          "reference": "Practitioner/96333652-ed28-41d3-bb60-d435f478c8ed"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/e21522b1-8006-4723-8b8d-bda8a575b87e"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "sequence": 1,
+            "timing": {
+              "repeat": {
+                "frequency": 12,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "asNeededBoolean": false,
+            "doseAndRate": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/dose-rate-type",
+                      "code": "ordered",
+                      "display": "Ordered"
+                    }
+                  ]
+                },
+                "doseQuantity": {
+                  "value": 1,
+                  "unit": "Tablet"
+                }
+              }
+            ],
+            "route": {
+              "coding": [
+                {
+                  "code": "",
+                  "display": "O"
+                }
+              ],
+              "text": "O"
+            }
+          }
+        ]
+      },
+      "search": {
+        "mode": "match"
+      },
+      "response": {
+        "status": "200 OK",
+        "etag": "W/\"4\""
+      }
+    },
+    {
+      "fullUrl": "https://r4.smarthealthit.org/MedicationRequest/absent-dose-and-rate",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "absent-dose-and-rate",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "1145419005",
+              "display": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+            }
+          ],
+          "text": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+        },
+        "dosageInstruction": [
+          {
+            "sequence": 1,
+            "text": "Variable dosing protocol, see instructions",
+            "route": {
+              "coding": [
+                {
+                  "code": "",
+                  "display": "O"
+                }
+              ],
+              "text": "O"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://r4.smarthealthit.org/MedicationRequest/empty-dose-and-rate",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "empty-dose-and-rate",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "1145419005",
+              "display": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+            }
+          ],
+          "text": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+        },
+        "dosageInstruction": [
+          {
+            "sequence": 1,
+            "text": "Variable dosing protocol, see instructions",
+            "doseAndRate": [],
+            "route": {
+              "coding": [
+                {
+                  "code": "",
+                  "display": "O"
+                }
+              ],
+              "text": "O"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://r4.smarthealthit.org/MedicationRequest/multiple-dose-and-rate",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "multiple-dose-and-rate",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "1145419005",
+              "display": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+            }
+          ],
+          "text": "Atorvastatin (as atorvastatin calcium) 10 mg oral tablet"
+        },
+        "dosageInstruction": [
+          {
+            "sequence": 1,
+            "text": "Morning 1 tablet, evening 2 tablets",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 1,
+                  "unit": "Tablet"
+                }
+              },
+              {
+                "doseQuantity": {
+                  "value": 2,
+                  "unit": "Tablet"
+                }
+              }
+            ],
+            "route": {
+              "coding": [
+                {
+                  "code": "",
+                  "display": "O"
+                }
+              ],
+              "text": "O"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
