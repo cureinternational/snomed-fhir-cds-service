@@ -499,6 +499,25 @@ class MedicationOrderSelectCDSServiceTest {
 	}
 
 	@Test
+	public void shouldSkipUnsupportedDoseAndRateEntriesWithoutThrowing_AndStillReturnOtherMedicationsOverDoseAlert() throws IOException {
+		CDSRequest cdsRequest = new CDSRequest();
+		cdsRequest.setPrefetchStrings(Map.of(
+				"patient", StreamUtils.copyToString(getClass().getResourceAsStream("/medication-order-select/PatientResource.json"), StandardCharsets.UTF_8),
+				"conditions", StreamUtils.copyToString(getClass().getResourceAsStream("/medication-order-select/ConditionBundle.json"), StandardCharsets.UTF_8),
+				"draftMedicationRequests", StreamUtils.copyToString(getClass().getResourceAsStream("/medication-order-select/MedicationRequestBundleWithUnsupportedDoseAndRateEntries.json"), StandardCharsets.UTF_8)
+		));
+
+		List<CDSCard> cards = service.call(cdsRequest);
+		assertEquals(2, cards.size());
+
+		CDSCard cdsCard = cards.get(1);
+		assertEquals("The amount of Atorvastatin prescribed is 6 times the average daily dose.", cdsCard.getSummary());
+		assertEquals(CDSIndicator.warning, cdsCard.getIndicator());
+		assertTrue(cdsCard.getDetail().contains("Conclusion : Combined prescribed amount is 6.00 times the average daily dose."));
+		assertEquals(HIGH_DOSAGE_ALERT_TYPE, cdsCard.getAlertType());
+	}
+
+	@Test
 	public void shouldReturnOverDoseWarningAlert_WhenPrescribedDailyDoseEqualsMaximumThresholdFactor() throws IOException {
 		CDSRequest cdsRequest = new CDSRequest();
 		cdsRequest.setPrefetchStrings(Map.of(
